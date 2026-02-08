@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة الاستثمار الذكية</title>
+
+<style>
+body{font-family:Arial;background:#f1f3f4;padding:15px;direction:rtl;text-align:center}
+.box{background:white;padding:20px;border-radius:15px;max-width:420px;margin:auto;box-shadow:0 0 15px #ccc}
+input,button{width:100%;padding:12px;margin-top:10px;font-size:16px;border-radius:8px}
+button{background:#1b5e20;color:white;border:none}
+table{width:100%;margin-top:15px;border-collapse:collapse}
+td,th{border:1px solid #ddd;padding:6px;font-size:14px}
+.result{font-size:20px;font-weight:bold;margin-top:15px}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h3>📈 حاسبة الاستثمار الذكية</h3>
+
+<input id="amount" type="number" placeholder="المبلغ الحالي">
+<input id="rate" type="number" value="19" placeholder="العائد السنوي %">
+<input id="months" type="number" placeholder="عدد الشهور">
+
+<button onclick="calc()">احسب الاستثمار</button>
+
+<div class="result" id="result"></div>
+<div id="monthly"></div>
+<div id="table"></div>
+
+</div>
+
+<script>
+function calc(){
+
+let a=parseFloat(amount.value);
+let r=parseFloat(rate.value)/100/12;
+let m=parseFloat(months.value);
+
+if(isNaN(a)||isNaN(r)||isNaN(m)){
+ result.innerText="اكتب بيانات صحيحة";
+ return;
+}
+
+let final=a*Math.pow(1+r,m);
+let monthlyProfit=a*r;
+
+result.innerText="💰 المبلغ النهائي = "+final.toFixed(2)+" جنيه";
+monthly.innerText="📅 العائد الشهري التقريبي = "+monthlyProfit.toFixed(2)+" جنيه";
+
+let balance=a;
+let html="<table><tr><th>الشهر</th><th>الرصيد</th></tr>";
+
+for(let i=1;i<=m;i++){
+ balance*=1+r;
+ html+="<tr><td>"+i+"</td><td>"+balance.toFixed(2)+"</td></tr>";
+}
+
+html+="</table>";
+table.innerHTML=html;
+}
+</script>
+
+</body>
+</html>
